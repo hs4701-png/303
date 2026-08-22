@@ -17,7 +17,7 @@
  * 'gas' 是例外，因為那條線的姓名根本不出這台電腦（拆在 js/store-gas.js），
  * 上雲的只有座號與事件流——但換裝置前一定要先匯出備份，見 docs/gas-deploy.md。
  */
-export const STORE_BACKEND = 'gas';
+export const STORE_BACKEND = 'local';
 
 /**
  * 舊名，保留給 parent.js／bindings.js 用。語意不變：只有 Cloudflare 那條線算「雲端」，
@@ -38,12 +38,9 @@ export const CLOUD_ENABLED = STORE_BACKEND === 'cloud';
  * 不是網址難猜。
  */
 export const GAS_ENDPOINT = {
-  // 這兩行由 `npm run setup` 自動填。自己填也可以，格式長這樣：
-  //   https://script.google.com/macros/s/AKfycb.../exec
-  admin: '',
-  public: '',
+  admin: 'https://script.google.com/macros/s/AKfycbxgTAP0iPkBmHAjgeLNG3mnDV6MOokNpZcYxqJR8LlEOZDZrSHvbFoZfmA3QAksu36k/exec',
+  public: 'https://script.google.com/macros/s/AKfycbxgTAP0iPkBmHAjgeLNG3mnDV6MOokNpZcYxqJR8LlEOZDZrSHvbFoZfmA3QAksu36k/exec',
 };
-
 /*
  * Google 登入的 Client ID。這是公開值（會出現在前端原始碼裡），不是秘密。
  *

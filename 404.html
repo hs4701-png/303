@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>班級積分堂 — 一鍵記錄的班級經營工具</title>
+<meta name="description" content="點座位表上的學生，一鍵記下行為與積分。積分、行為紀錄、告急提醒三合一，資料留在你自己的裝置。">
+<meta name="theme-color" content="#2f7a5b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=20260815-tools-4">
+</head>
+<body>
+
+<div class="app-chrome">
+<header class="topbar">
+  <div class="brand">
+    <img class="logo-img" src="assets/brand-mark.svg" alt="" width="30" height="30">
+    <span class="brand-name">班級積分堂</span>
+  </div>
+  <div class="topbar-controls">
+    <select id="classSelect" aria-label="選擇班級"></select>
+    <select id="periodSelect" aria-label="選擇節次"></select>
+    <button id="lockBtn" class="btn btn-ghost" type="button">鎖定</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="主要功能">
+  <div class="primary-tabs" role="tablist">
+    <button id="tab-record" class="tab is-active" data-view="record" role="tab" aria-selected="true" aria-controls="view-record">記錄</button>
+    <button id="tab-log" class="tab" data-view="log" role="tab" aria-selected="false" aria-controls="view-log" tabindex="-1">補登與稽核</button>
+    <button id="tab-dash" class="tab" data-view="dash" role="tab" aria-selected="false" aria-controls="view-dash" tabindex="-1">儀表板</button>
+  </div>
+  <details class="more-menu">
+    <summary>更多工具</summary>
+    <div class="tab-links" aria-label="更多工具選單">
+      <section class="tool-group" aria-labelledby="toolGroupSetup">
+        <h3 id="toolGroupSetup" class="tool-group-title">開始設定</h3>
+        <div class="tool-grid">
+          <!-- 圖先沿用隱私說明那張（同屬說明類）。之後有專屬插圖再換掉。 -->
+          <a class="tool-link" href="/guide">
+            <img class="tool-illustration" src="/assets/menu/privacy-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>使用說明</strong><small>第一次用先看這裡</small></span>
+          </a>
+          <a class="tool-link" href="/roster">
+            <img class="tool-illustration" src="/assets/menu/roster-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>名冊</strong><small>建班、匯入學生與排座位</small></span>
+          </a>
+          <a class="tool-link" href="/behaviors">
+            <img class="tool-illustration" src="/assets/menu/behaviors-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>行為卡</strong><small>設定加分與提醒項目</small></span>
+          </a>
+        </div>
+      </section>
+      <section class="tool-group" aria-labelledby="toolGroupDaily">
+        <h3 id="toolGroupDaily" class="tool-group-title">教學與溝通</h3>
+        <div class="tool-grid">
+          <a class="tool-link" href="/rewards">
+            <img class="tool-illustration" src="/assets/menu/rewards-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>積分商店</strong><small>設定獎勵與核可兌換</small></span>
+          </a>
+          <a class="tool-link" href="/comments">
+            <img class="tool-illustration" src="/assets/menu/comments-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>學期評語</strong><small>根據紀錄整理評語草稿</small></span>
+          </a>
+          <a class="tool-link" href="/contact">
+            <img class="tool-illustration" src="/assets/menu/contact-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>親師溝通</strong><small>挑選事件，整理溝通草稿</small></span>
+          </a>
+          <a class="tool-link" href="/weekly">
+            <img class="tool-illustration" src="/assets/menu/weekly-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>導師週報</strong><small>回顧班級這一週</small></span>
+          </a>
+        </div>
+      </section>
+      <section class="tool-group" aria-labelledby="toolGroupData">
+        <h3 id="toolGroupData" class="tool-group-title">資料管理</h3>
+        <div class="tool-grid">
+          <a class="tool-link" href="/backup">
+            <img class="tool-illustration" src="/assets/menu/backup-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>備份</strong><small>匯出、還原本機資料</small></span>
+          </a>
+          <a class="tool-link" href="/privacy">
+            <img class="tool-illustration" src="/assets/menu/privacy-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>隱私說明</strong><small>查看資料保存與使用方式</small></span>
+          </a>
+        </div>
+      </section>
+      <section class="tool-group" aria-labelledby="toolGroupCodes">
+        <h3 id="toolGroupCodes" class="tool-group-title">要代碼才進得去</h3>
+        <div class="tool-grid">
+          <a class="tool-link" href="/student" aria-label="學生端，要學生個人代碼">
+            <img class="tool-illustration" src="/assets/menu/student-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>學生端</strong><small>自己的分數與積分商店</small></span>
+          </a>
+          <a class="tool-link" href="/parent" aria-label="家長端，要家長代碼">
+            <img class="tool-illustration" src="/assets/menu/parent-ink.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="tool-copy"><strong>家長端</strong><small>孩子的正向成長紀錄</small></span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </details>
+</nav>
+</div>
+
+<main>
+  <aside id="demoBanner" class="demo-banner" aria-label="示範資料提醒">
+    <img src="assets/onboarding.svg" alt="" width="92" height="72">
+    <div><strong>目前顯示的是示範班級</strong><p>姓名皆為示範代稱。請先到「更多工具 → 名冊」換成自己的班級，再開始正式記錄。</p></div>
+    <a class="btn btn-ghost" href="/roster">設定名冊</a>
+  </aside>
+  <!-- 記錄：座位表 -->
+  <section id="view-record" class="view is-active" role="tabpanel" aria-labelledby="tab-record">
+    <div class="view-head">
+      <div class="seat-heading">
+        <img class="seat-heading-art" src="/assets/seat-map-ink.webp" alt="" width="84" height="84" decoding="async">
+        <div>
+          <h2>座位表</h2>
+          <p class="hint" id="recordHint">點一位學生就能記錄。想一次記多人，先開「多選」。</p>
+        </div>
+      </div>
+      <div class="view-actions">
+        <button id="multiToggle" class="btn btn-ghost">多選</button>
+        <button id="frontToggle" class="btn btn-ghost" title="切換講台在上方或下方">翻轉方向</button>
+      </div>
+    </div>
+
+    <div id="multiBar" class="multibar" hidden>
+      <span id="multiCount">已選 0 人</span>
+      <button id="multiClear" class="btn btn-ghost btn-sm">清除</button>
+      <button id="multiRecord" class="btn btn-primary btn-sm">為這些人記錄</button>
+    </div>
+
+    <div class="board" id="boardTop">講台</div>
+    <div id="seating" class="seating"></div>
+    <div class="board board-bottom" id="boardBottom" hidden>講台</div>
+  </section>
+
+  <!-- 補登與稽核 -->
+  <section id="view-log" class="view" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <div class="view-head">
+      <div>
+        <h2>補登與稽核</h2>
+        <p class="hint">課後批次補記，或撤銷記錯的紀錄。撤銷不會刪除資料，只會標記作廢。</p>
+      </div>
+      <div class="view-actions">
+        <button id="quickAdd" class="btn btn-primary">補登一筆</button>
+        <button id="exportBtn" class="btn btn-ghost">匯出 JSON</button>
+      </div>
+    </div>
+    <div class="filters">
+      <label>範圍
+        <select id="logRange">
+          <option value="1">今天</option>
+          <option value="7" selected>近 7 天</option>
+          <option value="30">近 30 天</option>
+          <option value="9999">全部</option>
+        </select>
+      </label>
+      <label>類型
+        <select id="logKind">
+          <option value="">全部</option>
+          <option value="positive">正向</option>
+          <option value="improve">待改進</option>
+          <option value="redeem">兌換</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="logShowVoided"> 顯示已撤銷
+      </label>
+    </div>
+    <div id="logTable" class="logtable"></div>
+  </section>
+
+  <!-- 儀表板 -->
+  <section id="view-dash" class="view" role="tabpanel" aria-labelledby="tab-dash" hidden>
+    <div class="view-head">
+      <div>
+        <h2>儀表板</h2>
+        <p class="hint">這一頁只有你看得到。家長端的成長紀錄不會出現任何負向資料。</p>
+      </div>
+      <div class="view-actions">
+        <select id="dashRange">
+          <option value="7" selected>近 7 天</option>
+          <option value="14">近 14 天</option>
+          <option value="30">近 30 天</option>
+        </select>
+      </div>
+    </div>
+    <div id="alerts" class="alerts"></div>
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <h3>逐日趨勢</h3>
+      <div id="trend" class="trend"></div>
+    </div>
+    <div class="panel">
+      <h3>學生一覽</h3>
+      <div id="studentTable" class="studenttable"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 記錄 modal -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">記錄</h3>
+      <button class="btn btn-ghost btn-sm" data-close>關閉</button>
+    </div>
+    <div class="behavior-group">
+      <h4 class="group-title positive">正向</h4>
+      <div id="behaviorsPositive" class="behaviors"></div>
+    </div>
+    <div class="behavior-group">
+      <h4 class="group-title improve">待改進</h4>
+      <div id="behaviorsImprove" class="behaviors"></div>
+    </div>
+    <!--
+      備註是收合的，而且刻意放在行為卡「下面」。
+      這一頁的核心是三秒內記完一筆，備註不能擋在那條路上——
+      想寫的時候才展開，不想寫就當它不存在。
+    -->
+    <details id="noteBox" class="note-box">
+      <summary>＋加一句話（可略）</summary>
+      <input type="text" id="eventNote" maxlength="100"
+        placeholder="例：主動去教隔壁組不會的同學" aria-label="這一筆的備註">
+      <p class="note-hint">
+        寫下當下看到的具體情況。這句話之後會變成學期評語與親師溝通的素材——
+        「段考數學從 48 進步到 71」比「有進步」有用得多。
+        結論式的字眼（懶、總是、講不聽）不會被送到家長端，但也請盡量不要寫。
+      </p>
+    </details>
+    <p class="sheet-foot">分數綁在行為卡上，不能自由填寫——每一筆都留得住紀錄、也撤銷得回來。</p>
+  </div>
+</div>
+
+<!-- 學生詳情 modal -->
+<div id="detail" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sheet-head">
+      <h3 id="detailTitle">學生</h3>
+      <button class="btn btn-ghost btn-sm" data-close>關閉</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden>
+  <span id="toastText"></span>
+  <button id="toastUndo" class="btn btn-sm btn-undo">撤銷</button>
+</div>
+
+<footer class="foot">
+  <p>資料存在你自己的 Google 試算表裡；學生姓名不上傳，只留在這台裝置的瀏覽器，清除瀏覽器資料會讓姓名對不回來。</p>
+  <button id="resetBtn" class="linkbtn">重設為示範資料</button>
+</footer>
+
+<script type="module" src="js/app.js?v=20260815"></script>
+</body>
+</html>
