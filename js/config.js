@@ -23,7 +23,7 @@ export const STORE_BACKEND = 'gas';
  * 舊名，保留給 parent.js／bindings.js 用。語意不變：只有 Cloudflare 那條線算「雲端」，
  * GAS 版走的是完全不同的驗證方式（家長代碼，不是 Google 登入），不能共用這個分支。
  */
-export const CLOUD_ENABLED = STORE_BACKEND === 'cloud';
+export const CLOUD_ENABLED = STORE_BACKEND === 'local';
 
 /*
  * 兩支 Apps Script 部署網址（`STORE_BACKEND = 'gas'` 才會用到）。
